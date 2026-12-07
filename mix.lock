@@ -1,0 +1,4 @@
+%{
+  "lynx": {:hex, :lynx, "0.2.0", "260b0f56f91aacc7b89416e79baa308a6b446708008c67e8bc7d2c3d3a369f0d", [:mix], [], "hexpm", "ded81e22eca0ed1d75d2e55a24cc4d3e63852e8f278e05e7160350b9ce53e0a8"},
+  "stream_data": {:hex, :stream_data, "1.4.0", "026f929db613aabea6208012ae9b8970d3fd5f88b3bdf26831bc536f98c42036", [:mix], [], "hexpm", "2b0ee3a340dcce1c8cf6302a763ee757d1e01c54d6e16d9069062509d68b1dc9"},
+}
