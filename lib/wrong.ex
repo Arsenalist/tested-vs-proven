@@ -8,7 +8,7 @@ defmodule Wrong do
   @doc """
   The first version of `Totals.batched_sum/1`. When a batch fills up it
   resets the counter but forgets to add `x`, so it drops the 129th item,
-  the 257th, and so on. Example tests and property tests pass; the proof
+  the 258th, and so on (every 129th item). Example tests and property tests pass; the proof
   that it agrees with `Totals.sum/1` won't go through.
   """
   def batched_sum(list), do: batched_sum(list, 0, 0)
