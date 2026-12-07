@@ -6,7 +6,7 @@ One small Elixir function, checked three ways: an example test, a property test,
 
 `Totals.sum/1` adds up a list of integers. `Totals.batched_sum/1` is the "optimized" version: it keeps a running total and counts items in batches of 128 (in real code, the end of a batch is where you'd report progress).
 
-The first version of `batched_sum`, kept in `Wrong.batched_sum/1`, had a bug. When a batch filled up it reset the counter and forgot to add the item, so it dropped the 129th item, the 258th, and so on (every 129th item).
+`Wrong.batched_sum/1` is a version with a bug planted for the demo. When a batch filled up it reset the counter and forgot to add the item, so it dropped the 129th item, the 258th, and so on (every 129th item).
 
 | Rung | File | What it checks | Did it catch the bug? |
 |---|---|---|---|
