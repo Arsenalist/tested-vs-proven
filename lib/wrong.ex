@@ -1,6 +1,6 @@
 defmodule Wrong do
   @moduledoc """
-  Two versions of `Totals` that look right and aren't.
+  Versions of `Totals` and `Discount` that look right and aren't.
   """
 
   @batch 128
@@ -23,4 +23,24 @@ defmodule Wrong do
   """
   def count_as_sum([]), do: 0
   def count_as_sum([_ | xs]), do: 1 + count_as_sum(xs)
+
+  @doc """
+  Splits a fixed discount across the lines of a cart by rounding each
+  line's share on its own. This is the arithmetic a real checkout of mine
+  ran (the same `round(discount * line / subtotal)` per line), reduced to a
+  list of line amounts in cents.
+
+  The shares don't always add up to the discount: $10.00 off 3 lines of
+  $25.00 gives 333 + 333 + 333 = 999, and across 6 lines it gives 1,002.
+  """
+  def rounded_split(prices, discount) do
+    subtotal = Totals.sum(prices)
+    total = min(discount, subtotal)
+
+    if subtotal == 0 do
+      Enum.map(prices, fn _ -> 0 end)
+    else
+      Enum.map(prices, fn price -> round(total * price / subtotal) end)
+    end
+  end
 end

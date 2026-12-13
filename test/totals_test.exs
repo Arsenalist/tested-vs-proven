@@ -6,6 +6,14 @@ defmodule TotalsTest do
     assert Totals.sum([]) == 0
   end
 
+  test "sum of one item is that item" do
+    assert Totals.sum([7]) == 7
+  end
+
+  test "sum of items that cancel out is zero" do
+    assert Totals.sum([-5, 5]) == 0
+  end
+
   test "sum adds up the items" do
     assert Totals.sum([1, 2, 3]) == 6
   end
